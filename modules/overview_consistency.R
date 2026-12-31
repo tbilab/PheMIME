@@ -53,7 +53,6 @@ consistency = function(id){
       # wellPanel(style ="margin-top: 10px;background-color: white; border-color: white;",
       conditionalPanel(
         condition = "input.update_network > 0",
-        style = "display: none;",
         ns=ns,
         withSpinner(plotOutput(ns('consistency_plot'),width="85%",height="700px"))
     )

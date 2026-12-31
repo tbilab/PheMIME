@@ -50,7 +50,6 @@ comorbidity_networkPlot = function(id){
       hr(),
       conditionalPanel(
         condition = "input.update_network > 0",
-        style = "display: none;",
         ns=ns,
         withSpinner(r2d3::d3Output(ns("comorbidity_network_plot"),width = "100%", height = "550px"),
                     hide.ui = FALSE)
