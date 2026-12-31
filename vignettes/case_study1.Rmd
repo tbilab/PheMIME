@@ -113,37 +113,12 @@ associationsubgraphs::visualize_subgraph_structure(
 
 <!-- - Shared phenotypes between **pregnancy complications** and **abnormalities of red blood cells** suggest potential commonalities. Notably, the co-occurrence of these conditions with essential hypertension, malaise and fatigue, and joint pain exceeds expected frequencies. These insights could prove valuable for identifying patient subgroups among pregnant women with pregnancy complications and carrying the JAK2V617F mutation. -->
 
-```{r,echo=FALSE, cache=FALSE, warning=FALSE,message=FALSE,fig.width = 12, fig.height = 12}
-library(boot)
-library(table1)
-library(gtsummary)
+| Characteristic | JAK2 V617F carrier, N = 789 | JAK2 V617F non-carrier, N = 91,620 | Odds ratio | 95% CI | p-value |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Abnormality of red blood cells | <11 | 98 (0.1%) | 11 | 4.8, 21 | <0.001 |
+| Pregnancy complications | 68 (8.6%) | 6,517 (7.1%) | 1.2 | 0.94, 1.6 | 0.11 |
 
-jak2_dat = readRDS("jak2_dat.rds") %>%
-  mutate(group = factor(group,levels=c("JAK2 V617F carrier","JAK2 V617F non-carrier")))
-or_fun <- function(data, variable, by, ...) {
-  table(data[[by]], data[[variable]]) %>%
-    fisher.test() %>%
-    broom::tidy()
-}
-jak2_dat %>%
-  dplyr::select(abnormal_redbloodcell, pregnancy_complications,group) %>%
-  tbl_summary(by = group, missing = "no") %>%
-  add_difference(test = everything()~ or_fun) %>%
-  modify_header(estimate ~ "**Odds Ratio**")
-
-# heatmap_dat = readRDS("heatmap_dat.rds")
-# ggplot(heatmap_dat, aes(a, b, fill= strength)) + 
-#   geom_tile()+
-#   labs(x="Phenotypes in subgraph 1", 
-#               y="Diseases co-occur with abnormaility of red blood cells",
-#               title="Heatmap",
-#               subtitle="each cell filled with p-value")+
-#   geom_text(aes(label = p_val)) + 
-#   theme(axis.text=element_text(size=10),
-#         axis.title=element_text(size=10,face="bold"),
-#         axis.text.x = element_text(angle = 30, hjust=1))
-
-```
+<!-- Summary results only. The individual-level data are not public. Counts below 11 are shown as <11. Fisher's exact test. -->
 
 ### **Analysis within pregnant women**
 
@@ -151,41 +126,9 @@ jak2_dat %>%
 
 <!-- - Among pregnant women, those carrying the JAK2V617F mutation and experiencing pregnancy complications tend to have a younger age at DNA sampling and a lower variant allele frequency (VAF) compared to JAK2V617F carriers without pregnancy complications. Given that women typically experience pregnancy in their 20s or 30s, and JAK2 mutations tend to occur later in life, so if the mutation precedes the onset of these complications, women experiencing complications may have a younger age of onset for their JAK2 mutation compared to those who do not have complications. Additionally, women with a higher VAF may manifest MPN-related phenotypes, which typically occur later in life. If the mutation precedes the onset of complications, then women with complications may not have MPN-related symptoms, resulting in a lower VAF. These findings suggest a potential association between the JAK2V617F mutation and pregnancy complications among pregnant women, **indicating that the occurrence of the JAK2 mutation precedes the onset of pregnancy complications**. -->
 
-```{r,echo=FALSE, cache=FALSE, warning=FALSE,message=FALSE,fig.width = 12, fig.height = 5}
-library(ggplot2)
-jak2_dat %>%
-  dplyr::filter(pregnancy=="pregnant") %>%
-  dplyr::select(pregnancy_complications,group) %>%
-  tbl_summary(by = pregnancy_complications, missing = "no") %>%
-  add_difference(test = everything()~ or_fun) %>%
-  modify_header(estimate ~ "**Odds Ratio**")
-
-## check the DNA sampling age, age at diagnosis of JAK2v617f mutation
-age_dat = jak2_dat %>%
-  dplyr::filter(pregnancy=="pregnant" & group=="JAK2 V617F carrier")
-p1 = ggplot(age_dat, aes(age, fill= pregnancy_complications)) + 
-  geom_density(alpha = 0.3)+
-  labs(x="Age at DNA sampling date", 
-              y="Density",
-              title="Distribution of age at DNA sampling date for JAK2V617F mutation carriers")+
-  theme(axis.text=element_text(size=10),
-        axis.title=element_text(size=10,face="bold"),
-        axis.text.x = element_text(angle = 30, hjust=1))
-
-## predicted VAF for women with pregnancy complications compared to those without pregnancy complications
-p2 = ggplot(age_dat, aes(x..x.y., fill= pregnancy_complications)) + 
-  geom_density(alpha = 0.3)+
-  labs(x="predicted VAF", 
-              y="Density",
-              title="Distribution of VAF for JAK2V617F mutation carriers")+
-theme(axis.text=element_text(size=10),
-        axis.title=element_text(size=10,face="bold"),
-        axis.text.x = element_text(angle = 30, hjust=1))
-
-library(ggpubr)
-
-# ggarrange(p1,p2,ncol=2) 
-```
+| Characteristic | Pregnancy complications, N = 6,585 | Without pregnancy complications, N = 1,277 | Odds ratio | 95% CI | p-value |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| JAK2 V617F carrier | 68 (1.0%) | <11 | 3.3 | 1.2, 13 | 0.010 |
 
 # PheMIME analysis
 

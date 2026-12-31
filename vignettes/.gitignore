@@ -1,2 +1,4 @@
 *.html
 *.R
+# individual-level data, never public
+jak2_dat.rds
