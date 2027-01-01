@@ -1,5 +1,9 @@
 # Phecode-wide Multi-Institutional Multimorbidity Explorer (PheMIME)
 
+> **New version (December 2026):** PheMIME was rebuilt and is available at https://prod.tbilab.org/PheMIME/. It runs fully in the browser. This repository keeps the code of the version published in 2024 ([doi:10.1093/jamia/ocae182](https://doi.org/10.1093/jamia/ocae182)).
+>
+> **Corrections:** the online database from April 2024 had three errors. The combined similarity values were calculated with a wrong formula, the p-value cutoff in the consistency plot used a wrong column, and about half of the UK Biobank pairs were missing. They are corrected in the new version and listed under "About" in the app. The code in this repository is not changed.
+
 ## Introduction
 
 We present Phecode-wide Multi-Institutional Multimorbidity Explorer (PheMIME) which is an interactive visualization tool of phenome-based disease network. By utilizing summary statistics from association analysis to represent the disease multimorbidity strength, a database was collected and computed from association analysis across three institutions: Vanderbilt University Medical Center, Massachusetts General Brigham, and UK Biobank. By framing the association analysis of disease multimorbidity as a network problem, it allows the analysis and inference of the latent disease phenotypes clustering, which extends the pairwise multimorbidity to the multivariate disease clusters. 
